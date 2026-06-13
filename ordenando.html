@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossOrigin="anonymous" />
+    <script src="ordenando.js"></script>
+</head>
+<body class="p-4">
+    <div class="container-fluid m-0 p-0" style="max-width: 600px;">
+        <h1 class="mb-3 fw-normal">Ordenando Valores</h1>
+        <!-- c) Campo de entrada numérico -->
+        <div class="mb-3">
+            <label for="valor" class="form-label text-secondary small mb-1">Valor</label>
+            <input type="number" id="valor" class="form-control rounded-1">
+        </div>
+        <div class="mb-4">
+            <button class="btn btn-primary px-3 py-1 rounded-1" onclick="add()">Adicionar</button>
+        </div>
+        <hr class="text-secondary my-4">
+        <div class="mb-3">
+            <select id="algoritmo" class="form-select rounded-1 text-secondary">
+                <option value="bubble" selected>Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="quick">Quick Sort</option>
+            </select>
+        </div>
+        <div class="mb-4 d-flex gap-2">
+            <button class="btn btn-primary px-3 py-1 rounded-1" onclick="ordenar()">Ordenar</button>
+            <button class="btn btn-primary px-3 py-1 rounded-1" onclick="misturar()">Misturar</button>
+        </div>
+        <hr class="text-secondary my-4">
+        <ul id="valores" class="ps-3"></ul>
+    </div>
+
+    <script>
+        function add() {
+            // Captura o campo de entrada com id valor
+            const campoValor = document.getElementById('valor');
+
+            // Captura a lista com id valores
+            const listaValores = document.getElementById('valores');
+
+            // obriga informar um valor
+            if (campoValor.value.trim() === '') {
+                alert('Preencha o campo de valor.');
+                campoValor.focus();
+                return; 
+            }
+
+            // Cria o elemento li
+            const node = document.createElement('li');
+
+            //  Define um nó de texto com o valor do campo de entrada e inclui como filho de node
+            const textoNode = document.createTextNode(campoValor.value);
+            node.appendChild(textoNode);
+
+            // Adiciona o elemento node à lista valores
+            listaValores.appendChild(node);
+
+            campoValor.value = '';
+            campoValor.focus();
+        }
+
+        function ordenar() {
+            // Captura a lista de valores
+            const listaValores = document.getElementById('valores');
+
+            // Captura a lista de seleção
+            const listaSelecao = document.getElementById('algoritmo');
+
+            // obtem cada nó da lista de valores e adiciona o conteúdo do item convertendo para inteiro em um vetor
+            const vetor = Array.from(listaValores.children).map(function (item) {
+                return eval(item.innerHTML);
+            });
+
+            // Captura o algoritmo de ordenação selecionado
+            const algoritmoSelecionado = listaSelecao.selectedIndex;
+
+            // Aplica o algoritmo selecionado ao vetor
+            if (algoritmoSelecionado === 0) {
+                bubble_sort(vetor);
+            } else if (algoritmoSelecionado === 1) {
+                selection_sort(vetor);
+            } else if (algoritmoSelecionado === 2) {
+                quick_sort(vetor);
+            }
+
+            // Utiliza map e reduce do vetor para gerar os novos itens da lista de valores, substituindo o conteúdo da lista
+            listaValores.innerHTML = vetor
+                .map(function (valor) {
+                    return '<li>' + valor + '</li>';
+                })
+                .reduce(function (acumulador, itemLi) {
+                    return acumulador + itemLi;
+                }, '');
+        }
+
+        function misturar() {
+            // Captura a lista de valores
+            const listaValores = document.getElementById('valores');
+
+            // obtem cada nó da lista de valores e adiciona o conteúdo do item convertendo para inteiro em um vetor
+            const vetor = Array.from(listaValores.children).map(function (item) {
+                return eval(item.innerHTML);
+            });
+
+            // Aplica a função shuffle ao vetor
+            shuffle(vetor, vetor.length);
+
+            // Utiliza map e reduce do vetor para gerar os novos itens da lista de valores, substituindo o conteúdo da lista
+            listaValores.innerHTML = vetor
+                .map(function (valor) {
+                    return '<li>' + valor + '</li>';
+                })
+                .reduce(function (acumulador, itemLi) {
+                    return acumulador + itemLi;
+                }, '');
+        }
+    </script>
+</body>
+
+</html>
